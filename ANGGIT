@@ -1,0 +1,185 @@
+// Portfolio.jsx
+// Single-file React component using Tailwind CSS.
+// To use:
+// 1) Ensure Tailwind is set up in your project (Create React App, Vite + Tailwind, or Netlify/Vercel + Tailwind).
+// 2) Drop this component into src/components/Portfolio.jsx and import it in App.jsx: `import Portfolio from "./components/Portfolio";` then render <Portfolio />.
+// 3) Replace placeholder texts, images, and links with your own content.
+
+import React from "react";
+
+export default function Portfolio() {
+  const projects = [
+    {
+      title: "Project A - Web App",
+      description: "Single-page app with interactive data visualizations and responsive UI.",
+      tags: ["React", "D3", "Tailwind"],
+      link: "#"
+    },
+    {
+      title: "Project B - E-commerce",
+      description: "Small online store prototype with cart and payment mockup.",
+      tags: ["Next.js", "Stripe", "Firebase"],
+      link: "#"
+    },
+    {
+      title: "Project C - Mobile UI",
+      description: "Design and prototype for a productivity app (Figma > React Native).",
+      tags: ["Figma", "React Native"],
+      link: "#"
+    }
+  ];
+
+  const skills = [
+    "JavaScript", "React", "TypeScript", "HTML & CSS", "Tailwind", "Node.js", "Git", "UI/UX"
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 text-gray-900">
+      <header className="max-w-5xl mx-auto p-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 bg-gradient-to-br from-yellow-500 to-amber-700 rounded-full flex items-center justify-center text-white font-semibold">SD</div>
+          <div>
+            <h1 className="text-lg font-semibold">ANGGIT IKHBAR YULIANTO</h1>
+            <p className="text-sm text-gray-600">Frontend Developer • UI/UX enthusiast</p>
+          </div>
+        </div>
+        <nav className="hidden md:flex gap-6 text-sm text-gray-700">
+          <a href="#about" className="hover:text-amber-600">About</a>
+          <a href="#projects" className="hover:text-amber-600">Projects</a>
+          <a href="#skills" className="hover:text-amber-600">Skills</a>
+          <a href="#contact" className="hover:text-amber-600">Contact</a>
+        </nav>
+        <div className="md:hidden">{/* Mobile menu icon placeholder */}</div>
+      </header>
+
+      <main className="max-w-5xl mx-auto p-6">
+        {/* Hero */}
+        <section className="grid md:grid-cols-2 gap-8 items-center mt-6">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">Hai, Perkenalkan saya <span className="text-amber-600">ANGGIT IKHBAR YULIANTO</span>.</h2>
+            <p className="mt-4 text-gray-700 max-w-xl">Saya membuat aplikasi web yang sederhana, cepat, dan menyenangkan untuk digunakan. Spesialisasi saya adalah frontend development, desain antarmuka, dan pengalaman pengguna (UI/UX). Lihat beberapa proyek terbaru saya di bawah.</p>
+            <div className="mt-6 flex gap-3">
+              <a href="#projects" className="inline-block px-5 py-3 rounded-md bg-amber-600 text-white font-medium hover:shadow-lg">Lihat Proyek</a>
+              <a href="#contact" className="inline-block px-5 py-3 rounded-md border border-gray-200 text-gray-800 hover:bg-gray-100">Hubungi Saya</a>
+            </div>
+
+            <div className="mt-6 flex gap-4 items-center text-sm text-gray-600">
+              <div className="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path d="M2 5a2 2 0 012-2h3.28a2 2 0 011.789 1.106L9.72 6H16a2 2 0 012 2v6a2 2 0 01-2 2h-1v1a1 1 0 11-2 0v-1H7v1a1 1 0 11-2 0v-1H4a2 2 0 01-2-2V5z"/></svg>
+                <span>Based in Jakarta, Indonesia</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884l8 4.8a1 1 0 00.994 0l8-4.8A1 1 0 0018 4H2a1 1 0 00.003 1.884z"/></svg>
+                <a href="mailto:email@contoh.com" className="underline">email@contoh.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="w-full h-80 md:h-96 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+              {/* Placeholder image area - replace with your photo or illustration */}
+              <div className="w-full h-full bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center">
+                <div className="text-center">
+                  <div className="w-32 h-32 rounded-full bg-white shadow-md mx-auto flex items-center justify-center text-3xl font-bold text-amber-600">You</div>
+                  <p className="mt-4 text-gray-600">Foto atau ilustrasi Anda di sini</p>
+                </div>
+              </div>
+            </div>
+            <div className="absolute -bottom-6 left-6 bg-white rounded-xl px-4 py-2 shadow-md border border-gray-100">
+              <div className="text-xs text-gray-500">Resume</div>
+              <a href="#" className="text-sm font-medium text-amber-600">Download PDF</a>
+            </div>
+          </div>
+        </section>
+
+        {/* Projects */}
+        <section id="projects" className="mt-20">
+          <h3 className="text-2xl font-semibold">Proyek Terpilih</h3>
+          <p className="mt-2 text-gray-600">Beberapa proyek yang saya bangun — klik untuk melihat detail.</p>
+
+          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((p, i) => (
+              <article key={i} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md transition">
+                <div className="h-40 rounded-md bg-gray-50 flex items-center justify-center text-gray-300">Gambar Proyek</div>
+                <h4 className="mt-4 font-semibold">{p.title}</h4>
+                <p className="mt-2 text-sm text-gray-600">{p.description}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {p.tags.map((t, idx) => (
+                    <span key={idx} className="text-xs px-2 py-1 rounded-full border border-gray-200">{t}</span>
+                  ))}
+                </div>
+                <div className="mt-4">
+                  <a href={p.link} className="text-sm font-medium text-amber-600">Lihat detail →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Skills */}
+        <section id="skills" className="mt-16">
+          <h3 className="text-2xl font-semibold">Keterampilan</h3>
+          <p className="mt-2 text-gray-600">Teknologi dan alat yang sering saya gunakan.</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {skills.map((s, i) => (
+              <div key={i} className="px-3 py-2 rounded-full border border-gray-200 text-sm">{s}</div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mt-16 mb-20 grid md:grid-cols-2 gap-8 items-start">
+          <div>
+            <h3 className="text-2xl font-semibold">Hubungi Saya</h3>
+            <p className="mt-2 text-gray-600">Punya proyek atau sekadar ingin mengobrol? Kirim pesan — saya akan membalas secepatnya.</p>
+
+            <div className="mt-6 space-y-4">
+              <div className="text-sm text-gray-700">
+                <div className="font-medium">Email</div>
+                <div className="text-gray-600">email@contoh.com</div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <div className="font-medium">Telepon / WhatsApp</div>
+                <div className="text-gray-600">+62 888-2695-435</div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <div className="font-medium">Lokasi</div>
+                <div className="text-gray-600">Jakarta, Indonesia</div>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <a href="mailto:email@contoh.com?subject=Halo%20dari%20Portofolio" className="inline-block px-5 py-3 rounded-md bg-amber-600 text-white font-medium">Kirim Email</a>
+            </div>
+          </div>
+
+          <form className="bg-white border border-gray-100 rounded-xl p-6 shadow-sm">
+            <label className="block text-sm font-medium">Nama</label>
+            <input className="mt-2 w-full border border-gray-200 rounded-md px-3 py-2 text-sm" placeholder="Nama Anda" />
+
+            <label className="block text-sm font-medium mt-4">Email</label>
+            <input className="mt-2 w-full border border-gray-200 rounded-md px-3 py-2 text-sm" placeholder="email@contoh.com" />
+
+            <label className="block text-sm font-medium mt-4">Pesan</label>
+            <textarea className="mt-2 w-full border border-gray-200 rounded-md px-3 py-2 text-sm" rows="5" placeholder="Tulis pesan..." />
+
+            <div className="mt-4 text-right">
+              <button type="button" className="px-4 py-2 rounded-md bg-amber-600 text-white font-medium">Kirim</button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer className="border-t border-gray-100 mt-10">
+        <div className="max-w-5xl mx-auto p-6 flex flex-col md:flex-row md:justify-between items-center text-sm text-gray-600">
+          <div>© {new Date().getFullYear()} Nama Anda — Dibuat dengan ❤️</div>
+          <div className="mt-3 md:mt-0 flex gap-4">
+            <a href="#" className="underline">GitHub</a>
+            <a href="#" className="underline">LinkedIn</a>
+            <a href="#" className="underline">Twitter</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
